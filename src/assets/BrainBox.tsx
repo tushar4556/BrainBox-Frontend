@@ -1,7 +1,7 @@
 import React from 'react'
 import { IconVariants, type IconProps } from './Index'
 
-const VaultNoteIcon = (props: IconProps) => {
+const BrainBox = (props: IconProps) => {
   return (
     
 
@@ -9,4 +9,4 @@ const VaultNoteIcon = (props: IconProps) => {
   )
 }
 
-export default VaultNoteIcon
+export default BrainBox

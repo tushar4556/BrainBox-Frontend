@@ -5,7 +5,8 @@ import React from "react";
 export interface ButtonProps {
   label: string;
   variant: "primary" | "secondary" | "danger";
-  size: "sm" | "md" | "lg";
+  size: string;
+
   startIcon?: React.ReactNode;
   endIcon?: React.ReactNode;
   onClick?: () => void;
@@ -23,18 +24,19 @@ const variantStyles: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary: "bg-indigo-600 text-white hover:bg-indigo-700 focus:ring-indigo-500",
   secondary:
     "bg-gray-200 text-gray-800 hover:bg-gray-300 focus:ring-gray-400",
-  danger: "bg-red-600 text-white hover:bg-red-700 focus:ring-red-500",
+  danger: "bg-primary-100 text-white  focus:ring-indigo-500",
 };
 
 // Sizes
-const sizeStyles: Record<NonNullable<ButtonProps["size"]>, string> = {
+const sizeStyles = {
   sm: "px-3 py-1 text-sm mx-1",
   md: "px-4 py-2 text-base mx-2" ,
   lg: "px-6 py-3 text-lg mx-3",
+  full: "w-full px-6 py-3 text-lg mx-3",
 };
 
 // Button component
-export const Button: React.FC<ButtonProps> = (props: ButtonProps) => {
+export const Button = (props: ButtonProps) => {
   return (
     <button
       className={
